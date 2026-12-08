@@ -1,0 +1,73 @@
+// Top level of the "Smart ZYNQ SP Computer" - the counterpart of the DE1-SoC
+// Computer of Lab 3: ARM Cortex-A9 (PS) + DE1-style parallel ports in the PL.
+//   LEDR7..0  -> led8..led1           SW7..0 -> butt8..butt1 (1 = pressed)
+//   KEY0/KEY1 -> on-board keys K21/J20 (interrupts through IRQ_F2P)
+//   HEX3..0   -> 4-digit TM1637 module (HW-069); HEX5/HEX4 have no digits here
+module sz_computer #(
+    parameter SW_ACTIVE_LOW = 1             // board buttons pull the pin low
+)(
+    // PS DDR and fixed MIO
+    inout  [14:0] DDR_addr,
+    inout  [2:0]  DDR_ba,
+    inout         DDR_cas_n,
+    inout         DDR_ck_n,
+    inout         DDR_ck_p,
+    inout         DDR_cke,
+    inout         DDR_cs_n,
+    inout  [1:0]  DDR_dm,
+    inout  [15:0] DDR_dq,
+    inout  [1:0]  DDR_dqs_n,
+    inout  [1:0]  DDR_dqs_p,
+    inout         DDR_odt,
+    inout         DDR_ras_n,
+    inout         DDR_reset_n,
+    inout         DDR_we_n,
+    inout         FIXED_IO_ddr_vrn,
+    inout         FIXED_IO_ddr_vrp,
+    inout  [53:0] FIXED_IO_mio,
+    inout         FIXED_IO_ps_clk,
+    inout         FIXED_IO_ps_porb,
+    inout         FIXED_IO_ps_srstb,
+    // board I/O
+    input  [1:0]  KEY,
+    input  [7:0]  SW,
+    output [7:0]  LEDR,
+    inout         TM_CLK,
+    inout         TM_DIO
+);
+    wire        clk_100;
+    wire [9:0]  ledr;
+    wire [47:0] hex;
+
+    sz_computer_bd_wrapper U0 (
+        .DDR_addr(DDR_addr), .DDR_ba(DDR_ba), .DDR_cas_n(DDR_cas_n),
+        .DDR_ck_n(DDR_ck_n), .DDR_ck_p(DDR_ck_p), .DDR_cke(DDR_cke),
+        .DDR_cs_n(DDR_cs_n), .DDR_dm(DDR_dm), .DDR_dq(DDR_dq),
+        .DDR_dqs_n(DDR_dqs_n), .DDR_dqs_p(DDR_dqs_p), .DDR_odt(DDR_odt),
+        .DDR_ras_n(DDR_ras_n), .DDR_reset_n(DDR_reset_n), .DDR_we_n(DDR_we_n),
+        .FIXED_IO_ddr_vrn(FIXED_IO_ddr_vrn), .FIXED_IO_ddr_vrp(FIXED_IO_ddr_vrp),
+        .FIXED_IO_mio(FIXED_IO_mio), .FIXED_IO_ps_clk(FIXED_IO_ps_clk),
+        .FIXED_IO_ps_porb(FIXED_IO_ps_porb), .FIXED_IO_ps_srstb(FIXED_IO_ps_srstb),
+        .clk_100 (clk_100),
+        .key_n   (KEY),
+        .sw      (SW_ACTIVE_LOW ? ~SW : SW),
+        .ledr    (ledr),
+        .hex     (hex)
+    );
+
+    assign LEDR = ledr[7:0];
+
+    // HEX3_HEX0 register bytes have the TM1637 segment order already
+    // (bit k = segment k, 1 = on); HEX3 is the leftmost digit
+    reg [3:0] por = 4'hF;                  // reset the display driver after configuration
+    always @(posedge clk_100) por <= {por[2:0], 1'b0};
+
+    wire clk_o, dio_o;
+    tm1637 #(.CLK_HZ(100_000_000)) u_tm (
+        .clk(clk_100), .rst(por[3]),
+        .segs({hex[31:24], hex[23:16], hex[15:8], hex[7:0]}), .brightness(3'd7),
+        .clk_o(clk_o), .dio_o(dio_o)
+    );
+    assign TM_CLK = clk_o ? 1'bz : 1'b0;   // open drain
+    assign TM_DIO = dio_o ? 1'bz : 1'b0;
+endmodule
