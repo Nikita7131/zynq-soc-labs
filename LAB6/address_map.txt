@@ -1,0 +1,2 @@
+SEG_de1_io_0_reg0                        0x43C00000  0x00010000
+SEG_video_sys_0_reg0                     0x43C80000  0x00080000
