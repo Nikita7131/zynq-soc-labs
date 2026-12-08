@@ -1,0 +1,35 @@
+# Not part of this repository
+/KPILABS/
+# Course handouts (the department's, not ours)
+Lab*_DE*-SoC.pdf
+
+# Vivado: projects and caches are rebuilt by scripts/build_hw.sh
+**/vivado/
+**/.Xil/
+**/ip_build/
+**/ip_repo/
+*.log
+*.jou
+*.str
+**/xsim.dir/
+*.pb
+*.wdb
+**/sim/test_mkr
+**/sim/mkr_host.c
+
+# Vitis: platform, builds and IDE state are rebuilt by vitis/create_ws.py
+**/vitis_ws/*_platform/
+**/vitis_ws/**/build/
+**/vitis_ws/_ide/
+**/vitis_ws/*/_ide/
+**/vitis_ws/.rigel_lopper/
+**/vitis_ws/**/compile_commands.json
+**/vitis_ws/**/.compile_commands
+**/vitis_ws/**/.cache/
+**/vitis_ws/**/.clangd
+
+# Command-line builds of the programs (make -C sw)
+*.elf
+*.axf
+*.lst
+*.o
