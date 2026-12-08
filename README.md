@@ -4,9 +4,9 @@
 Quartus, Platform Designer, Nios II, HPS), виконані на платі **Smart ZYNQ SP**
 (Xilinx Zynq-7000 XC7Z020-CLG484-2) у **Vivado 2025.2** і **Vitis Unified IDE 2025.2**.
 
-| Папка | Робота | Що всередині |
-|---|---|---|
-| [LAB1/zynq_lab1](LAB1/zynq_lab1) | ЛР1. Перші кроки: система з м'яким процесором | MicroBlaze + BRAM + AXI GPIO, програми lights (asm), вогник (C), скалярний добуток (asm) |
+| Папка | Робота | Звіт | Що всередині |
+|---|---|---|---|
+| [LAB1/zynq_lab1](LAB1/zynq_lab1) | ЛР1. Перші кроки: система з м'яким процесором | [Zvit_LR1.pdf](LAB1/zynq_lab1/Zvit_LR1.pdf) | MicroBlaze + BRAM + AXI GPIO, програми lights (asm), вогник (C), скалярний добуток (asm) |
 
 Апаратура плати, що використовується в роботах: 8 світлодіодів (H19, E18, F17, C17, G19,
 E20, D22, B22), 8 кнопок (H20, F18, G17, C18, F19, E19, C22, B21), генератор 50 МГц (M19),

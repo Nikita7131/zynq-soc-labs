@@ -1,5 +1,7 @@
 # ЛР1 на Smart ZYNQ SP: MicroBlaze замість Nios II
 
+**Звіт:** [Zvit_LR1.pdf](Zvit_LR1.pdf)
+
 Лабораторна `Lab1_DE1-SoC.pdf` (Platform Designer + Nios II на DE1-SoC), перенесена на
 Zynq-7020: Vivado IP Integrator + MicroBlaze, 8 кнопок замість перемикачів, 8 LED.
 
