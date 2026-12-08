@@ -1,0 +1,57 @@
+--- a/drivers/net/phy/xilinx_gmii2rgmii.c
++++ b/drivers/net/phy/xilinx_gmii2rgmii.c
+@@ -20,6 +20,7 @@
+ 
+ #define XILINX_GMII2RGMII_REG		0x10
+ #define XILINX_GMII2RGMII_SPEED_MASK	(BMCR_SPEED1000 | BMCR_SPEED100)
++#define XILINX_GMII2RGMII_DUPLEX_MASK	BMCR_FULLDPLX
+ 
+ struct gmii2rgmii {
+ 	struct phy_device *phy_dev;
+@@ -28,14 +29,15 @@
+ 	struct mdio_device *mdio;
+ };
+ 
+-static void xgmiitorgmii_configure(struct gmii2rgmii *priv, int speed)
++static void xgmiitorgmii_configure(struct gmii2rgmii *priv, int speed,
++				   int duplex)
+ {
+ 	struct mii_bus *bus = priv->mdio->bus;
+ 	int addr = priv->mdio->addr;
+ 	u16 val;
+ 
+ 	val = mdiobus_read(bus, addr, XILINX_GMII2RGMII_REG);
+-	val &= ~XILINX_GMII2RGMII_SPEED_MASK;
++	val &= ~(XILINX_GMII2RGMII_SPEED_MASK | XILINX_GMII2RGMII_DUPLEX_MASK);
+ 
+ 	if (speed == SPEED_1000)
+ 		val |= BMCR_SPEED1000;
+@@ -44,6 +46,10 @@
+ 	else
+ 		val |= BMCR_SPEED10;
+ 
++	/* Converter defaults to half duplex; at 10/100 that corrupts RX */
++	if (duplex == DUPLEX_FULL)
++		val |= BMCR_FULLDPLX;
++
+ 	mdiobus_write(bus, addr, XILINX_GMII2RGMII_REG, val);
+ }
+ 
+@@ -59,7 +65,7 @@
+ 	if (err < 0)
+ 		return err;
+ 
+-	xgmiitorgmii_configure(priv, phydev->speed);
++	xgmiitorgmii_configure(priv, phydev->speed, phydev->duplex);
+ 
+ 	return 0;
+ }
+@@ -76,7 +82,7 @@
+ 	if (err < 0)
+ 		return err;
+ 
+-	xgmiitorgmii_configure(priv, phydev->speed);
++	xgmiitorgmii_configure(priv, phydev->speed, phydev->duplex);
+ 
+ 	return 0;
+ }

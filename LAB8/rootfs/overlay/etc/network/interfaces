@@ -1,0 +1,12 @@
+# Lab 7: the board is reached over the "USB slave" connector (USB Ethernet gadget,
+# usb0) at 192.168.0.123 - the address of the DE1-SoC Linux image; dnsmasq gives
+# the PC an address in 192.168.0.100-110. eth0 (RJ45) can be brought up by hand.
+auto lo
+iface lo inet loopback
+
+auto usb0
+iface usb0 inet static
+  address 192.168.0.123
+  netmask 255.255.255.0
+
+iface eth0 inet dhcp

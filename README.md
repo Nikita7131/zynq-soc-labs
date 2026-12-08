@@ -13,6 +13,7 @@ Quartus, Platform Designer, Nios II, HPS), виконані на платі **Sm
 | [LAB5](LAB5) | ЛР5. Обробка аудіосигналів | [Zvit_LR5.pdf](LAB5/Zvit_LR5.pdf) | плата як USB-звукова карта (UAC2) замість кодека WM8731; запис/відтворення, 48 кГц, FIR ФНЧ; програма спектра для ПК |
 | [LAB6](LAB6) | ЛР6. Обробка відеосигналу | [Zvit_LR6.pdf](LAB6/Zvit_LR6.pdf) | ПК як «камера» по USB (CDC-ACM), апаратний фільтр Собеля, буфер кадру в BRAM, вихід HDMI; частина 2 — відеосистема без процесора (ч/б, негатив) |
 | [LAB7](LAB7) | ЛР7. Завантаження Linux і перший модуль ядра | [Zvit_LR7.pdf](LAB7/Zvit_LR7.pdf) | Linux 6.12 (U-Boot + Buildroot) з microSD, SSH/SFTP через USB slave (USB Ethernet), helloworld, increment_leds, модуль переривань від кнопок, біжучий вогник і лічильник натискань на HEX; Ubuntu (Xillinux) з робочим столом і Doom |
+| [LAB8](LAB8) | ЛР8. Таймер та простий символьний пристрій | [Zvit_LR8.pdf](LAB8/Zvit_LR8.pdf) | FPGA Timer0 у PL (LW + 0x2000, IRQ GIC 62), модуль переривань таймера, /dev/chardev; рухомий напис «Intel SoC FPGA», годинник ММ:SS:DD від таймера (/dev/rtc_clock), /dev/hexdisp |
 
 Апаратура плати, що використовується в роботах: 8 світлодіодів (H19, E18, F17, C17, G19,
 E20, D22, B22), 8 кнопок (H20, F18, G17, C18, F19, E19, C22, B21), генератор 50 МГц (M19),
