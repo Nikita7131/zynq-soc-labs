@@ -1,0 +1,4 @@
+domain_path: /home/nikita71/Desktop/Fpga/LAB2/vitis_ws/component_tutorial_platform/export/component_tutorial_platform/sw/standalone_microblaze_0
+app_src_dir: /opt/Xilinx/2025.2/Vitis/data/embeddedsw/lib/sw_apps/empty_application
+template: empty_application
+lang: c

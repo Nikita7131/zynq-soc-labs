@@ -1,0 +1,4 @@
+SEG_reg32_axi_interface_0_reg0           0x44A00000  0x00001000
+SEG_dlmb_bram_if_cntlr_Mem               0x00000000  0x00002000
+SEG_mdm_1_Reg                            0x41400000  0x00001000
+SEG_switches_Reg                         0x40000000  0x00010000
