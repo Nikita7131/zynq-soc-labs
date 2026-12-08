@@ -1,0 +1,46 @@
+/* Smart ZYNQ SP board additions (hellofpga Petalinux chapter 2, section 5) */
+
+/* RTL8211E sits behind the PL GMII-to-RGMII converter (converter @8, PHY @0).
+ * gem0 keeps phy-handle = <&phy1> (the real PHY); xgmiitorgmii hooks that PHY.
+ * The PHY node must come before the converter: mdio children are probed in
+ * order and xgmiitorgmii does not defer if its PHY is not registered yet. */
+
+&ps7_ethernet_0_mdio {
+	/delete-node/ gmii_to_rgmii_0@8;
+};
+
+&ps7_ethernet_0_mdio {
+	phy1: ethernet-phy@0 {
+		reg = <0>;
+		device_type = "ethernet-phy";
+	};
+
+	gmii_to_rgmii_0: gmii-to-rgmii@8 {
+		compatible = "xlnx,gmii-to-rgmii-1.0";
+		phy-handle = <&phy1>;
+		reg = <8>;
+	};
+};
+
+/ {
+	usb_phy0: usb_phy@0 {
+		compatible = "ulpi-phy";
+		#phy-cells = <0>;
+		reg = <0xe0002000 0x1000>;
+		view-port = <0x0170>;
+	};
+};
+
+/* Virtual DE1-SoC I/O block in PL (src/de1_io_axi.v): LEDR/HEX/KEY registers on
+ * M_AXI_GP0 at 0x43C00000, KEY interrupt on IRQ_F2P[0] = GIC SPI 61. The node itself
+ * is generated from the XSA (pl.dtsi); the lab modules look it up by "kpi,de1-io". */
+&de1_io_0 {
+	compatible = "kpi,de1-io", "xlnx,de1-io-axi-1.0";
+};
+
+/* Lab 7: USB0 ("USB slave" connector) works as a device - USB Ethernet gadget (g_ether),
+ * the PC reaches the board at 192.168.0.123 (ssh, sftp) */
+&usb0 {
+	dr_mode = "peripheral";
+	usb-phy = <&usb_phy0>;
+};
