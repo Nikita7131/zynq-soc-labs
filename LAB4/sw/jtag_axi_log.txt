@@ -1,0 +1,4 @@
+JTAG-AXI: SysID  (0x41230000) = 0x4c414234
+JTAG-AXI: build  (0x41230008) = 0x6b105fe3
+JTAG-AXI: LEDs   (0x41200000) = 0x000000a5  (wrote A5)
+JTAG-AXI: DDR    (0x00100000) = 0xe1a0c00d  (first word of the loaded program)

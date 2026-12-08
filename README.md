@@ -9,6 +9,7 @@ Quartus, Platform Designer, Nios II, HPS), виконані на платі **Sm
 | [LAB1/zynq_lab1](LAB1/zynq_lab1) | ЛР1. Перші кроки: система з м'яким процесором | [Zvit_LR1.pdf](LAB1/zynq_lab1/Zvit_LR1.pdf) | MicroBlaze + BRAM + AXI GPIO, програми lights (asm), вогник (C), скалярний добуток (asm) |
 | [LAB2](LAB2) | ЛР2. Створення власних компонентів системи | [Zvit_LR2.pdf](LAB2/Zvit_LR2.pdf) | власний IP reg32 (AXI4-Lite), MicroBlaze, індикатор TM1637; програма кнопки → індикатор (C) |
 | [LAB3](LAB3) | ЛР3. Ядро ARM та налагоджувач: основи роботи | [Zvit_LR3.pdf](LAB3/Zvit_LR3.pdf) | PS7 Cortex-A9 + паралельні порти в PL, приклади simple_program, Getting Started, Interrupt Example (GIC), A9 Timer (asm) |
+| [LAB4](LAB4) | ЛР4. Ядро ARM: налаштування ядра і власна система | [Zvit_LR4.pdf](LAB4/Zvit_LR4.pdf) | PS7 + мости GP0/GP1/S_GP0, Onchip SRAM, AXI GPIO, JTAG to AXI; програми asm і C (термінал через UART) |
 
 Апаратура плати, що використовується в роботах: 8 світлодіодів (H19, E18, F17, C17, G19,
 E20, D22, B22), 8 кнопок (H20, F18, G17, C18, F19, E19, C22, B21), генератор 50 МГц (M19),

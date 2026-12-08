@@ -1,0 +1,7 @@
+What is your name?
+What is your age?
+Nikita, you are 22 years old.
+It's been 0 seconds since we started
+It's been 1796236011 seconds since 1970 Jan 1
+What is your name?
+LEDR=0x16 (22)  HEX3_0=0x00005B5B

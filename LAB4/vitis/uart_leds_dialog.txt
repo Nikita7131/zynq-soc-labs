@@ -1,0 +1,13 @@
+What is your name?
+>>> Nikita   (host t = 1.0 s)
+What is your age?
+>>> 22   (host t = 2.1 s)
+Nikita, you are 22 years old.
+It's been 2 seconds since we started
+What is your name?
+>>> Ivan   (host t = 7.2 s)
+What is your age?
+>>> 35   (host t = 8.3 s)
+Ivan, you are 35 years old.
+It's been 8 seconds since we started
+What is your name?

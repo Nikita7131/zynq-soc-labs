@@ -1,0 +1,2 @@
+  0.009 s  LEDR=00 HEX3_0=003F3F3F SW=00
+  set now [format "LEDR=%02X HEX3_0=%08X SW=%02X" [mrd -value 0x41200000] [mrd -value 0x41210000] ..."
