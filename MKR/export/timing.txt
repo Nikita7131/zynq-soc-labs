@@ -1,0 +1,616 @@
+Copyright 1986-2022 Xilinx, Inc. All Rights Reserved. Copyright 2022-2025 Advanced Micro Devices, Inc. All Rights Reserved.
+---------------------------------------------------------------------------------------------------------------------------------------------
+| Tool Version : Vivado v.2025.2 (lin64) Build 6299465 Fri Nov 14 12:34:56 MST 2025
+| Date         : Mon Dec  7 13:05:23 2026
+| Host         : nikita71 running 64-bit Ubuntu 24.04.5 LTS
+| Command      : report_timing_summary -file /home/nikita71/Desktop/Fpga/MKR/export/timing.txt
+| Design       : mkr_top
+| Device       : 7z020-clg484
+| Speed File   : -2  PRODUCTION 1.12 2019-11-22
+| Design State : Routed
+---------------------------------------------------------------------------------------------------------------------------------------------
+
+Timing Summary Report
+
+------------------------------------------------------------------------------------------------
+| Timer Settings
+| --------------
+------------------------------------------------------------------------------------------------
+
+  Enable Multi Corner Analysis               :  Yes
+  Enable Pessimism Removal                   :  Yes
+  Pessimism Removal Resolution               :  Nearest Common Node
+  Enable Input Delay Default Clock           :  No
+  Enable Preset / Clear Arcs                 :  No
+  Disable Flight Delays                      :  No
+  Ignore I/O Paths                           :  No
+  Timing Early Launch at Borrowing Latches   :  No
+  Borrow Time for Max Delay Exceptions       :  Yes
+  Merge Timing Exceptions                    :  Yes
+  Inter-SLR Compensation                     :  Conservative
+
+  Corner  Analyze    Analyze    
+  Name    Max Paths  Min Paths  
+  ------  ---------  ---------  
+  Slow    Yes        Yes        
+  Fast    Yes        Yes        
+
+
+------------------------------------------------------------------------------------------------
+| Report Methodology
+| ------------------
+------------------------------------------------------------------------------------------------
+
+Rule      Severity  Description                       Violations  
+--------  --------  --------------------------------  ----------  
+HPDR-1    Warning   Port pin direction inconsistency  2           
+LUTAR-1   Warning   LUT drives async reset alert      1           
+TIMING-9  Warning   Unknown CDC Logic                 1           
+
+Note: This report is based on the most recent report_methodology run and may not be up-to-date. Run report_methodology on the current design for the latest report.
+
+
+
+check_timing report
+
+Table of Contents
+-----------------
+1. checking no_clock (0)
+2. checking constant_clock (0)
+3. checking pulse_width_clock (0)
+4. checking unconstrained_internal_endpoints (0)
+5. checking no_input_delay (2)
+6. checking no_output_delay (11)
+7. checking multiple_clock (0)
+8. checking generated_clocks (0)
+9. checking loops (0)
+10. checking partial_input_delay (0)
+11. checking partial_output_delay (0)
+12. checking latch_loops (0)
+
+1. checking no_clock (0)
+------------------------
+ There are 0 register/latch pins with no clock.
+
+
+2. checking constant_clock (0)
+------------------------------
+ There are 0 register/latch pins with constant_clock.
+
+
+3. checking pulse_width_clock (0)
+---------------------------------
+ There are 0 register/latch pins which need pulse_width check
+
+
+4. checking unconstrained_internal_endpoints (0)
+------------------------------------------------
+ There are 0 pins that are not constrained for maximum delay.
+
+ There are 0 pins that are not constrained for maximum delay due to constant clock.
+
+
+5. checking no_input_delay (2)
+------------------------------
+ There are 0 input ports with no input delay specified.
+
+ There are 2 input ports with no input delay but user has a false path constraint. (MEDIUM)
+
+
+6. checking no_output_delay (11)
+--------------------------------
+ There are 0 ports with no output delay specified.
+
+ There are 11 ports with no output delay but user has a false path constraint (MEDIUM)
+
+ There are 0 ports with no output delay but with a timing clock defined on it or propagating through it
+
+
+7. checking multiple_clock (0)
+------------------------------
+ There are 0 register/latch pins with multiple clocks.
+
+
+8. checking generated_clocks (0)
+--------------------------------
+ There are 0 generated clocks that are not connected to a clock source.
+
+
+9. checking loops (0)
+---------------------
+ There are 0 combinational loops in the design.
+
+
+10. checking partial_input_delay (0)
+------------------------------------
+ There are 0 input ports with partial input delay specified.
+
+
+11. checking partial_output_delay (0)
+-------------------------------------
+ There are 0 ports with partial output delay specified.
+
+
+12. checking latch_loops (0)
+----------------------------
+ There are 0 combinational latch loops in the design through latch input
+
+
+
+------------------------------------------------------------------------------------------------
+| Design Timing Summary
+| ---------------------
+------------------------------------------------------------------------------------------------
+
+    WNS(ns)      TNS(ns)  TNS Failing Endpoints  TNS Total Endpoints      WHS(ns)      THS(ns)  THS Failing Endpoints  THS Total Endpoints     WPWS(ns)     TPWS(ns)  TPWS Failing Endpoints  TPWS Total Endpoints  
+    -------      -------  ---------------------  -------------------      -------      -------  ---------------------  -------------------     --------     --------  ----------------------  --------------------  
+     11.449        0.000                      0                 6458        0.103        0.000                      0                 6458        8.870        0.000                       0                  2386  
+
+
+All user specified timing constraints are met.
+
+
+------------------------------------------------------------------------------------------------
+| Clock Summary
+| -------------
+------------------------------------------------------------------------------------------------
+
+Clock                                                            Waveform(ns)       Period(ns)      Frequency(MHz)
+-----                                                            ------------       ----------      --------------
+CLOCK_50                                                         {0.000 10.000}     20.000          50.000          
+U0/mkr_system_i/mdm_1/U0/Use_E2.BSCAN_I/Use_E2.BSCANE2_I/DRCK    {0.000 16.666}     33.333          30.000          
+U0/mkr_system_i/mdm_1/U0/Use_E2.BSCAN_I/Use_E2.BSCANE2_I/UPDATE  {0.000 16.666}     33.333          30.000          
+
+
+------------------------------------------------------------------------------------------------
+| Intra Clock Table
+| -----------------
+------------------------------------------------------------------------------------------------
+
+Clock                                                                WNS(ns)      TNS(ns)  TNS Failing Endpoints  TNS Total Endpoints      WHS(ns)      THS(ns)  THS Failing Endpoints  THS Total Endpoints     WPWS(ns)     TPWS(ns)  TPWS Failing Endpoints  TPWS Total Endpoints  
+-----                                                                -------      -------  ---------------------  -------------------      -------      -------  ---------------------  -------------------     --------     --------  ----------------------  --------------------  
+CLOCK_50                                                              11.449        0.000                      0                 6190        0.103        0.000                      0                 6190        8.870        0.000                       0                  2112  
+U0/mkr_system_i/mdm_1/U0/Use_E2.BSCAN_I/Use_E2.BSCANE2_I/DRCK         14.214        0.000                      0                  222        0.121        0.000                      0                  222       15.812        0.000                       0                   234  
+U0/mkr_system_i/mdm_1/U0/Use_E2.BSCAN_I/Use_E2.BSCANE2_I/UPDATE       11.786        0.000                      0                   46        0.262        0.000                      0                   46       16.166        0.000                       0                    40  
+
+
+------------------------------------------------------------------------------------------------
+| Inter Clock Table
+| -----------------
+------------------------------------------------------------------------------------------------
+
+From Clock    To Clock          WNS(ns)      TNS(ns)  TNS Failing Endpoints  TNS Total Endpoints      WHS(ns)      THS(ns)  THS Failing Endpoints  THS Total Endpoints  
+----------    --------          -------      -------  ---------------------  -------------------      -------      -------  ---------------------  -------------------  
+
+
+------------------------------------------------------------------------------------------------
+| Other Path Groups Table
+| -----------------------
+------------------------------------------------------------------------------------------------
+
+Path Group    From Clock    To Clock          WNS(ns)      TNS(ns)  TNS Failing Endpoints  TNS Total Endpoints      WHS(ns)      THS(ns)  THS Failing Endpoints  THS Total Endpoints  
+----------    ----------    --------          -------      -------  ---------------------  -------------------      -------      -------  ---------------------  -------------------  
+
+
+------------------------------------------------------------------------------------------------
+| Timing Details
+| --------------
+------------------------------------------------------------------------------------------------
+
+
+---------------------------------------------------------------------------------------------------
+From Clock:  CLOCK_50
+  To Clock:  CLOCK_50
+
+Setup :            0  Failing Endpoints,  Worst Slack       11.449ns,  Total Violation        0.000ns
+Hold  :            0  Failing Endpoints,  Worst Slack        0.103ns,  Total Violation        0.000ns
+PW    :            0  Failing Endpoints,  Worst Slack        8.870ns,  Total Violation        0.000ns
+---------------------------------------------------------------------------------------------------
+
+
+Max Delay Paths
+--------------------------------------------------------------------------------------
+Slack (MET) :             11.449ns  (required time - arrival time)
+  Source:                 mkr_top/mkr_system_wrapper/mkr_system/mkr_system_microblaze_0_0/<hidden>/<hidden>
+                            (rising edge-triggered cell FDRE clocked by CLOCK_50  {rise@0.000ns fall@10.000ns period=20.000ns})
+  Destination:            mkr_top/mkr_system_wrapper/mkr_system/mkr_system_microblaze_0_0/<hidden>/<hidden>/<hidden>/<hidden>/<hidden>
+                            (rising edge-triggered cell FDRE clocked by CLOCK_50  {rise@0.000ns fall@10.000ns period=20.000ns})
+  Path Group:             CLOCK_50
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            20.000ns  (CLOCK_50 rise@20.000ns - CLOCK_50 rise@0.000ns)
+  Data Path Delay:        7.930ns  (logic 0.484ns (6.103%)  route 7.446ns (93.897%))
+  Logic Levels:           1  (LUT2=1)
+  Clock Path Skew:        -0.234ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    4.495ns = ( 24.495 - 20.000 ) 
+    Source Clock Delay      (SCD):    4.986ns
+    Clock Pessimism Removal (CPR):    0.257ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock CLOCK_50 rise edge)
+                                                      0.000     0.000 r  
+    M19                                               0.000     0.000 r  CLOCK_50 (IN)
+                         net (fo=0)                   0.000     0.000    CLOCK_50
+    M19                  IBUF (Prop_ibuf_I_O)         1.367     1.367 r  CLOCK_50_IBUF_inst/O
+                         net (fo=1, routed)           1.873     3.240    CLOCK_50_IBUF
+    BUFGCTRL_X0Y16       BUFG (Prop_bufg_I_O)         0.085     3.325 r  CLOCK_50_IBUF_BUFG_inst/O
+                         net (fo=2111, routed)        1.661     4.986    mkr_top/mkr_system_wrapper/mkr_system/mkr_system_microblaze_0_0/<hidden>/<hidden>
+    SLICE_X91Y130        FDRE                                         r  mkr_top/mkr_system_wrapper/mkr_system/mkr_system_microblaze_0_0/<hidden>/<hidden>
+  -------------------------------------------------------------------    -------------------
+    SLICE_X91Y130        FDRE (Prop_fdre_C_Q)         0.379     5.365 r  mkr_top/mkr_system_wrapper/mkr_system/mkr_system_microblaze_0_0/<hidden>/<hidden>
+                         net (fo=716, routed)         5.787    11.152    mkr_top/mkr_system_wrapper/mkr_system/mkr_system_microblaze_0_0/<hidden>/<hidden>/<hidden>/<hidden>
+    SLICE_X108Y105       LUT2 (Prop_lut2_I0_O)        0.105    11.257 r  mkr_top/mkr_system_wrapper/mkr_system/mkr_system_microblaze_0_0/<hidden>/<hidden>/<hidden>/<hidden>
+                         net (fo=36, routed)          1.659    12.916    mkr_top/mkr_system_wrapper/mkr_system/mkr_system_microblaze_0_0/<hidden>/<hidden>/<hidden>/<hidden>/<hidden>
+    SLICE_X110Y98        FDRE                                         r  mkr_top/mkr_system_wrapper/mkr_system/mkr_system_microblaze_0_0/<hidden>/<hidden>/<hidden>/<hidden>/<hidden>
+  -------------------------------------------------------------------    -------------------
+
+                         (clock CLOCK_50 rise edge)
+                                                     20.000    20.000 r  
+    M19                                               0.000    20.000 r  CLOCK_50 (IN)
+                         net (fo=0)                   0.000    20.000    CLOCK_50
+    M19                  IBUF (Prop_ibuf_I_O)         1.302    21.302 r  CLOCK_50_IBUF_inst/O
+                         net (fo=1, routed)           1.701    23.003    CLOCK_50_IBUF
+    BUFGCTRL_X0Y16       BUFG (Prop_bufg_I_O)         0.077    23.080 r  CLOCK_50_IBUF_BUFG_inst/O
+                         net (fo=2111, routed)        1.415    24.495    mkr_top/mkr_system_wrapper/mkr_system/mkr_system_microblaze_0_0/<hidden>/<hidden>/<hidden>/<hidden>/<hidden>
+    SLICE_X110Y98        FDRE                                         r  mkr_top/mkr_system_wrapper/mkr_system/mkr_system_microblaze_0_0/<hidden>/<hidden>/<hidden>/<hidden>/<hidden>
+                         clock pessimism              0.257    24.753    
+                         clock uncertainty           -0.035    24.717    
+    SLICE_X110Y98        FDRE (Setup_fdre_C_R)       -0.352    24.365    mkr_top/mkr_system_wrapper/mkr_system/mkr_system_microblaze_0_0/<hidden>/<hidden>/<hidden>/<hidden>/<hidden>
+  -------------------------------------------------------------------
+                         required time                         24.365    
+                         arrival time                         -12.916    
+  -------------------------------------------------------------------
+                         slack                                 11.449    
+
+
+
+
+
+Min Delay Paths
+--------------------------------------------------------------------------------------
+Slack (MET) :             0.103ns  (arrival time - required time)
+  Source:                 mkr_top/mkr_system_wrapper/mkr_system/mkr_system_microblaze_0_0/<hidden>/<hidden>/<hidden>/<hidden>/<hidden>
+                            (rising edge-triggered cell FDRE clocked by CLOCK_50  {rise@0.000ns fall@10.000ns period=20.000ns})
+  Destination:            mkr_top/mkr_system_wrapper/mkr_system/mkr_system_microblaze_0_0/<hidden>/<hidden>/<hidden>/<hidden>/<hidden>
+                            (rising edge-triggered cell FDRE clocked by CLOCK_50  {rise@0.000ns fall@10.000ns period=20.000ns})
+  Path Group:             CLOCK_50
+  Path Type:              Hold (Min at Fast Process Corner)
+  Requirement:            0.000ns  (CLOCK_50 rise@0.000ns - CLOCK_50 rise@0.000ns)
+  Data Path Delay:        0.192ns  (logic 0.141ns (73.267%)  route 0.051ns (26.733%))
+  Logic Levels:           0  
+  Clock Path Skew:        0.013ns (DCD - SCD - CPR)
+    Destination Clock Delay (DCD):    2.114ns
+    Source Clock Delay      (SCD):    1.593ns
+    Clock Pessimism Removal (CPR):    0.508ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock CLOCK_50 rise edge)
+                                                      0.000     0.000 r  
+    M19                                               0.000     0.000 r  CLOCK_50 (IN)
+                         net (fo=0)                   0.000     0.000    CLOCK_50
+    M19                  IBUF (Prop_ibuf_I_O)         0.205     0.205 r  CLOCK_50_IBUF_inst/O
+                         net (fo=1, routed)           0.674     0.879    CLOCK_50_IBUF
+    BUFGCTRL_X0Y16       BUFG (Prop_bufg_I_O)         0.026     0.905 r  CLOCK_50_IBUF_BUFG_inst/O
+                         net (fo=2111, routed)        0.688     1.593    mkr_top/mkr_system_wrapper/mkr_system/mkr_system_microblaze_0_0/<hidden>/<hidden>/<hidden>/<hidden>/<hidden>
+    SLICE_X91Y105        FDRE                                         r  mkr_top/mkr_system_wrapper/mkr_system/mkr_system_microblaze_0_0/<hidden>/<hidden>/<hidden>/<hidden>/<hidden>
+  -------------------------------------------------------------------    -------------------
+    SLICE_X91Y105        FDRE (Prop_fdre_C_Q)         0.141     1.734 r  mkr_top/mkr_system_wrapper/mkr_system/mkr_system_microblaze_0_0/<hidden>/<hidden>/<hidden>/<hidden>/<hidden>
+                         net (fo=1, routed)           0.051     1.785    mkr_top/mkr_system_wrapper/mkr_system/mkr_system_microblaze_0_0/<hidden>/<hidden>/<hidden>/<hidden>/<hidden>
+    SLICE_X90Y105        FDRE                                         r  mkr_top/mkr_system_wrapper/mkr_system/mkr_system_microblaze_0_0/<hidden>/<hidden>/<hidden>/<hidden>/<hidden>
+  -------------------------------------------------------------------    -------------------
+
+                         (clock CLOCK_50 rise edge)
+                                                      0.000     0.000 r  
+    M19                                               0.000     0.000 r  CLOCK_50 (IN)
+                         net (fo=0)                   0.000     0.000    CLOCK_50
+    M19                  IBUF (Prop_ibuf_I_O)         0.392     0.392 r  CLOCK_50_IBUF_inst/O
+                         net (fo=1, routed)           0.731     1.123    CLOCK_50_IBUF
+    BUFGCTRL_X0Y16       BUFG (Prop_bufg_I_O)         0.029     1.152 r  CLOCK_50_IBUF_BUFG_inst/O
+                         net (fo=2111, routed)        0.962     2.114    mkr_top/mkr_system_wrapper/mkr_system/mkr_system_microblaze_0_0/<hidden>/<hidden>/<hidden>/<hidden>/<hidden>
+    SLICE_X90Y105        FDRE                                         r  mkr_top/mkr_system_wrapper/mkr_system/mkr_system_microblaze_0_0/<hidden>/<hidden>/<hidden>/<hidden>/<hidden>
+                         clock pessimism             -0.508     1.606    
+    SLICE_X90Y105        FDRE (Hold_fdre_C_D)         0.076     1.682    mkr_top/mkr_system_wrapper/mkr_system/mkr_system_microblaze_0_0/<hidden>/<hidden>/<hidden>/<hidden>/<hidden>
+  -------------------------------------------------------------------
+                         required time                         -1.682    
+                         arrival time                           1.785    
+  -------------------------------------------------------------------
+                         slack                                  0.103    
+
+
+
+
+
+Pulse Width Checks
+--------------------------------------------------------------------------------------
+Clock Name:         CLOCK_50
+Waveform(ns):       { 0.000 10.000 }
+Period(ns):         20.000
+Sources:            { CLOCK_50 }
+
+Check Type        Corner  Lib Pin             Reference Pin  Required(ns)  Actual(ns)  Slack(ns)  Location        Pin
+Min Period        n/a     RAMB36E1/CLKARDCLK  n/a            2.170         20.000      17.830     RAMB36_X5Y21    U0/mkr_system_i/microblaze_0_local_memory/lmb_bram/U0/inst_blk_mem_gen/gnbram.gnative_mem_map_bmg.native_mem_map_blk_mem_gen/valid.cstr/ramloop[0].ram.r/prim_noinit.ram/DEVICE_7SERIES.WITH_BMM_INFO.TRUE_DP.SIMPLE_PRIM36.TDP_SP36_NO_ECC_ATTR.ram/CLKARDCLK
+Low Pulse Width   Slow    RAMD32/CLK          n/a            1.130         10.000      8.870      SLICE_X102Y113  mkr_top/mkr_system_wrapper/mkr_system/mkr_system_microblaze_0_0/<hidden>/<hidden>/<hidden>/<hidden>/<hidden>/<hidden>/<hidden>
+High Pulse Width  Slow    RAMD32/CLK          n/a            1.130         10.000      8.870      SLICE_X102Y113  mkr_top/mkr_system_wrapper/mkr_system/mkr_system_microblaze_0_0/<hidden>/<hidden>/<hidden>/<hidden>/<hidden>/<hidden>/<hidden>
+
+
+
+---------------------------------------------------------------------------------------------------
+From Clock:  U0/mkr_system_i/mdm_1/U0/Use_E2.BSCAN_I/Use_E2.BSCANE2_I/DRCK
+  To Clock:  U0/mkr_system_i/mdm_1/U0/Use_E2.BSCAN_I/Use_E2.BSCANE2_I/DRCK
+
+Setup :            0  Failing Endpoints,  Worst Slack       14.214ns,  Total Violation        0.000ns
+Hold  :            0  Failing Endpoints,  Worst Slack        0.121ns,  Total Violation        0.000ns
+PW    :            0  Failing Endpoints,  Worst Slack       15.812ns,  Total Violation        0.000ns
+---------------------------------------------------------------------------------------------------
+
+
+Max Delay Paths
+--------------------------------------------------------------------------------------
+Slack (MET) :             14.214ns  (required time - arrival time)
+  Source:                 U0/mkr_system_i/mdm_1/U0/MDM_Core_I1/JTAG_CONTROL_I/tdi_shifter_reg[0]/C
+                            (rising edge-triggered cell FDRE clocked by U0/mkr_system_i/mdm_1/U0/Use_E2.BSCAN_I/Use_E2.BSCANE2_I/DRCK  {rise@0.000ns fall@16.667ns period=33.333ns})
+  Destination:            U0/mkr_system_i/mdm_1/U0/MDM_Core_I1/JTAG_CONTROL_I/Use_BSCAN.SYNC_FDRE/Using_FPGA.Native/CE
+                            (falling edge-triggered cell FDRE clocked by U0/mkr_system_i/mdm_1/U0/Use_E2.BSCAN_I/Use_E2.BSCANE2_I/DRCK  {rise@0.000ns fall@16.667ns period=33.333ns})
+  Path Group:             U0/mkr_system_i/mdm_1/U0/Use_E2.BSCAN_I/Use_E2.BSCANE2_I/DRCK
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            16.667ns  (U0/mkr_system_i/mdm_1/U0/Use_E2.BSCAN_I/Use_E2.BSCANE2_I/DRCK fall@16.667ns - U0/mkr_system_i/mdm_1/U0/Use_E2.BSCAN_I/Use_E2.BSCANE2_I/DRCK rise@0.000ns)
+  Data Path Delay:        2.141ns  (logic 0.643ns (30.028%)  route 1.498ns (69.972%))
+  Logic Levels:           2  (LUT5=1 LUT6=1)
+  Clock Path Skew:        -0.112ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    3.031ns = ( 19.698 - 16.667 ) 
+    Source Clock Delay      (SCD):    3.519ns
+    Clock Pessimism Removal (CPR):    0.375ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock U0/mkr_system_i/mdm_1/U0/Use_E2.BSCAN_I/Use_E2.BSCANE2_I/DRCK rise edge)
+                                                      0.000     0.000 r  
+    BSCAN_X0Y1           BSCANE2                      0.000     0.000 r  U0/mkr_system_i/mdm_1/U0/Use_E2.BSCAN_I/Use_E2.BSCANE2_I/DRCK
+                         net (fo=1, routed)           1.766     1.766    U0/mkr_system_i/mdm_1/U0/No_Dbg_Reg_Access.BUFG_DRCK/DRCK
+    BUFGCTRL_X0Y0        BUFG (Prop_bufg_I_O)         0.085     1.851 r  U0/mkr_system_i/mdm_1/U0/No_Dbg_Reg_Access.BUFG_DRCK/Using_FPGA.Native/O
+                         net (fo=233, routed)         1.668     3.519    U0/mkr_system_i/mdm_1/U0/MDM_Core_I1/JTAG_CONTROL_I/Use_unisim.MB_SRL16E_I1
+    SLICE_X90Y135        FDRE                                         r  U0/mkr_system_i/mdm_1/U0/MDM_Core_I1/JTAG_CONTROL_I/tdi_shifter_reg[0]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X90Y135        FDRE (Prop_fdre_C_Q)         0.433     3.952 f  U0/mkr_system_i/mdm_1/U0/MDM_Core_I1/JTAG_CONTROL_I/tdi_shifter_reg[0]/Q
+                         net (fo=5, routed)           0.802     4.754    U0/mkr_system_i/mdm_1/U0/MDM_Core_I1/JTAG_CONTROL_I/Use_BSCAN.FDC_I/tdi_shifter[0]
+    SLICE_X90Y134        LUT6 (Prop_lut6_I3_O)        0.105     4.859 r  U0/mkr_system_i/mdm_1/U0/MDM_Core_I1/JTAG_CONTROL_I/Use_BSCAN.FDC_I/Using_FPGA.Native_i_2/O
+                         net (fo=1, routed)           0.232     5.090    U0/mkr_system_i/mdm_1/U0/MDM_Core_I1/JTAG_CONTROL_I/Use_BSCAN.FDC_I/Using_FPGA.Native_i_2_n_0
+    SLICE_X90Y135        LUT5 (Prop_lut5_I0_O)        0.105     5.195 r  U0/mkr_system_i/mdm_1/U0/MDM_Core_I1/JTAG_CONTROL_I/Use_BSCAN.FDC_I/Using_FPGA.Native_i_1/O
+                         net (fo=1, routed)           0.464     5.660    U0/mkr_system_i/mdm_1/U0/MDM_Core_I1/JTAG_CONTROL_I/Use_BSCAN.SYNC_FDRE/CE
+    SLICE_X89Y133        FDRE                                         r  U0/mkr_system_i/mdm_1/U0/MDM_Core_I1/JTAG_CONTROL_I/Use_BSCAN.SYNC_FDRE/Using_FPGA.Native/CE
+  -------------------------------------------------------------------    -------------------
+
+                         (clock U0/mkr_system_i/mdm_1/U0/Use_E2.BSCAN_I/Use_E2.BSCANE2_I/DRCK fall edge)
+                                                     16.667    16.667 f  
+    BSCAN_X0Y1           BSCANE2                      0.000    16.667 f  U0/mkr_system_i/mdm_1/U0/Use_E2.BSCAN_I/Use_E2.BSCANE2_I/DRCK
+                         net (fo=1, routed)           1.510    18.176    U0/mkr_system_i/mdm_1/U0/No_Dbg_Reg_Access.BUFG_DRCK/DRCK
+    BUFGCTRL_X0Y0        BUFG (Prop_bufg_I_O)         0.077    18.253 f  U0/mkr_system_i/mdm_1/U0/No_Dbg_Reg_Access.BUFG_DRCK/Using_FPGA.Native/O
+                         net (fo=233, routed)         1.445    19.698    U0/mkr_system_i/mdm_1/U0/MDM_Core_I1/JTAG_CONTROL_I/Use_BSCAN.SYNC_FDRE/Using_FPGA.Native_0
+    SLICE_X89Y133        FDRE                                         r  U0/mkr_system_i/mdm_1/U0/MDM_Core_I1/JTAG_CONTROL_I/Use_BSCAN.SYNC_FDRE/Using_FPGA.Native/C  (IS_INVERTED)
+                         clock pessimism              0.375    20.073    
+                         clock uncertainty           -0.035    20.038    
+    SLICE_X89Y133        FDRE (Setup_fdre_C_CE)      -0.164    19.874    U0/mkr_system_i/mdm_1/U0/MDM_Core_I1/JTAG_CONTROL_I/Use_BSCAN.SYNC_FDRE/Using_FPGA.Native
+  -------------------------------------------------------------------
+                         required time                         19.874    
+                         arrival time                          -5.660    
+  -------------------------------------------------------------------
+                         slack                                 14.214    
+
+
+
+
+
+Min Delay Paths
+--------------------------------------------------------------------------------------
+Slack (MET) :             0.121ns  (arrival time - required time)
+  Source:                 U0/mkr_system_i/mdm_1/U0/MDM_Core_I1/Use_BSCAN.Config_Reg_reg[26]/C
+                            (rising edge-triggered cell FDCE clocked by U0/mkr_system_i/mdm_1/U0/Use_E2.BSCAN_I/Use_E2.BSCANE2_I/DRCK  {rise@0.000ns fall@16.667ns period=33.333ns})
+  Destination:            U0/mkr_system_i/mdm_1/U0/MDM_Core_I1/Use_BSCAN.Config_Reg_reg[25]/D
+                            (rising edge-triggered cell FDPE clocked by U0/mkr_system_i/mdm_1/U0/Use_E2.BSCAN_I/Use_E2.BSCANE2_I/DRCK  {rise@0.000ns fall@16.667ns period=33.333ns})
+  Path Group:             U0/mkr_system_i/mdm_1/U0/Use_E2.BSCAN_I/Use_E2.BSCANE2_I/DRCK
+  Path Type:              Hold (Min at Fast Process Corner)
+  Requirement:            0.000ns  (U0/mkr_system_i/mdm_1/U0/Use_E2.BSCAN_I/Use_E2.BSCANE2_I/DRCK rise@0.000ns - U0/mkr_system_i/mdm_1/U0/Use_E2.BSCAN_I/Use_E2.BSCANE2_I/DRCK rise@0.000ns)
+  Data Path Delay:        0.196ns  (logic 0.141ns (71.838%)  route 0.055ns (28.162%))
+  Logic Levels:           0  
+  Clock Path Skew:        0.000ns (DCD - SCD - CPR)
+    Destination Clock Delay (DCD):    1.957ns
+    Source Clock Delay      (SCD):    1.550ns
+    Clock Pessimism Removal (CPR):    0.407ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock U0/mkr_system_i/mdm_1/U0/Use_E2.BSCAN_I/Use_E2.BSCANE2_I/DRCK rise edge)
+                                                      0.000     0.000 r  
+    BSCAN_X0Y1           BSCANE2                      0.000     0.000 r  U0/mkr_system_i/mdm_1/U0/Use_E2.BSCAN_I/Use_E2.BSCANE2_I/DRCK
+                         net (fo=1, routed)           0.858     0.858    U0/mkr_system_i/mdm_1/U0/No_Dbg_Reg_Access.BUFG_DRCK/DRCK
+    BUFGCTRL_X0Y0        BUFG (Prop_bufg_I_O)         0.026     0.884 r  U0/mkr_system_i/mdm_1/U0/No_Dbg_Reg_Access.BUFG_DRCK/Using_FPGA.Native/O
+                         net (fo=233, routed)         0.666     1.550    U0/mkr_system_i/mdm_1/U0/MDM_Core_I1/Use_unisim.MB_SRL16E_I1
+    SLICE_X87Y140        FDCE                                         r  U0/mkr_system_i/mdm_1/U0/MDM_Core_I1/Use_BSCAN.Config_Reg_reg[26]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X87Y140        FDCE (Prop_fdce_C_Q)         0.141     1.691 r  U0/mkr_system_i/mdm_1/U0/MDM_Core_I1/Use_BSCAN.Config_Reg_reg[26]/Q
+                         net (fo=1, routed)           0.055     1.746    U0/mkr_system_i/mdm_1/U0/MDM_Core_I1/Use_BSCAN.Config_Reg_reg_n_0_[26]
+    SLICE_X87Y140        FDPE                                         r  U0/mkr_system_i/mdm_1/U0/MDM_Core_I1/Use_BSCAN.Config_Reg_reg[25]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock U0/mkr_system_i/mdm_1/U0/Use_E2.BSCAN_I/Use_E2.BSCANE2_I/DRCK rise edge)
+                                                      0.000     0.000 r  
+    BSCAN_X0Y1           BSCANE2                      0.000     0.000 r  U0/mkr_system_i/mdm_1/U0/Use_E2.BSCAN_I/Use_E2.BSCANE2_I/DRCK
+                         net (fo=1, routed)           0.988     0.988    U0/mkr_system_i/mdm_1/U0/No_Dbg_Reg_Access.BUFG_DRCK/DRCK
+    BUFGCTRL_X0Y0        BUFG (Prop_bufg_I_O)         0.029     1.017 r  U0/mkr_system_i/mdm_1/U0/No_Dbg_Reg_Access.BUFG_DRCK/Using_FPGA.Native/O
+                         net (fo=233, routed)         0.940     1.957    U0/mkr_system_i/mdm_1/U0/MDM_Core_I1/Use_unisim.MB_SRL16E_I1
+    SLICE_X87Y140        FDPE                                         r  U0/mkr_system_i/mdm_1/U0/MDM_Core_I1/Use_BSCAN.Config_Reg_reg[25]/C
+                         clock pessimism             -0.407     1.550    
+    SLICE_X87Y140        FDPE (Hold_fdpe_C_D)         0.075     1.625    U0/mkr_system_i/mdm_1/U0/MDM_Core_I1/Use_BSCAN.Config_Reg_reg[25]
+  -------------------------------------------------------------------
+                         required time                         -1.625    
+                         arrival time                           1.746    
+  -------------------------------------------------------------------
+                         slack                                  0.121    
+
+
+
+
+
+Pulse Width Checks
+--------------------------------------------------------------------------------------
+Clock Name:         U0/mkr_system_i/mdm_1/U0/Use_E2.BSCAN_I/Use_E2.BSCANE2_I/DRCK
+Waveform(ns):       { 0.000 16.667 }
+Period(ns):         33.333
+Sources:            { U0/mkr_system_i/mdm_1/U0/Use_E2.BSCAN_I/Use_E2.BSCANE2_I/DRCK }
+
+Check Type        Corner  Lib Pin     Reference Pin  Required(ns)  Actual(ns)  Slack(ns)  Location       Pin
+Min Period        n/a     BUFG/I      n/a            1.592         33.333      31.741     BUFGCTRL_X0Y0  U0/mkr_system_i/mdm_1/U0/No_Dbg_Reg_Access.BUFG_DRCK/Using_FPGA.Native/I
+Low Pulse Width   Slow    SRL16E/CLK  n/a            0.854         16.666      15.812     SLICE_X86Y140  U0/mkr_system_i/mdm_1/U0/MDM_Core_I1/Use_BSCAN.Config_Reg_reg[12]_srl13_MDM_Core_I1_Use_BSCAN.Config_Reg_reg_c_11/CLK
+High Pulse Width  Slow    SRL16E/CLK  n/a            0.854         16.666      15.812     SLICE_X86Y140  U0/mkr_system_i/mdm_1/U0/MDM_Core_I1/Use_BSCAN.Config_Reg_reg[12]_srl13_MDM_Core_I1_Use_BSCAN.Config_Reg_reg_c_11/CLK
+
+
+
+---------------------------------------------------------------------------------------------------
+From Clock:  U0/mkr_system_i/mdm_1/U0/Use_E2.BSCAN_I/Use_E2.BSCANE2_I/UPDATE
+  To Clock:  U0/mkr_system_i/mdm_1/U0/Use_E2.BSCAN_I/Use_E2.BSCANE2_I/UPDATE
+
+Setup :            0  Failing Endpoints,  Worst Slack       11.786ns,  Total Violation        0.000ns
+Hold  :            0  Failing Endpoints,  Worst Slack        0.262ns,  Total Violation        0.000ns
+PW    :            0  Failing Endpoints,  Worst Slack       16.166ns,  Total Violation        0.000ns
+---------------------------------------------------------------------------------------------------
+
+
+Max Delay Paths
+--------------------------------------------------------------------------------------
+Slack (MET) :             11.786ns  (required time - arrival time)
+  Source:                 U0/mkr_system_i/mdm_1/U0/MDM_Core_I1/JTAG_CONTROL_I/Use_BSCAN.command_reg[6]/C
+                            (falling edge-triggered cell FDRE clocked by U0/mkr_system_i/mdm_1/U0/Use_E2.BSCAN_I/Use_E2.BSCANE2_I/UPDATE  {rise@0.000ns fall@16.667ns period=33.333ns})
+  Destination:            mkr_top/mkr_system_wrapper/mkr_system/mkr_system_microblaze_0_0/<hidden>/<hidden>/<hidden>/<hidden>
+                            (rising edge-triggered cell FDRE clocked by U0/mkr_system_i/mdm_1/U0/Use_E2.BSCAN_I/Use_E2.BSCANE2_I/UPDATE  {rise@0.000ns fall@16.667ns period=33.333ns})
+  Path Group:             U0/mkr_system_i/mdm_1/U0/Use_E2.BSCAN_I/Use_E2.BSCANE2_I/UPDATE
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            16.667ns  (U0/mkr_system_i/mdm_1/U0/Use_E2.BSCAN_I/Use_E2.BSCANE2_I/UPDATE rise@33.333ns - U0/mkr_system_i/mdm_1/U0/Use_E2.BSCAN_I/Use_E2.BSCANE2_I/UPDATE fall@16.667ns)
+  Data Path Delay:        4.566ns  (logic 0.823ns (18.025%)  route 3.743ns (81.975%))
+  Logic Levels:           2  (LUT3=1 LUT5=1)
+  Clock Path Skew:        -0.111ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    2.918ns = ( 36.251 - 33.333 ) 
+    Source Clock Delay      (SCD):    3.387ns = ( 20.054 - 16.667 ) 
+    Clock Pessimism Removal (CPR):    0.358ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock U0/mkr_system_i/mdm_1/U0/Use_E2.BSCAN_I/Use_E2.BSCANE2_I/UPDATE fall edge)
+                                                     16.667    16.667 f  
+    BSCAN_X0Y1           BSCANE2                      0.000    16.667 f  U0/mkr_system_i/mdm_1/U0/Use_E2.BSCAN_I/Use_E2.BSCANE2_I/UPDATE
+                         net (fo=1, routed)           1.635    18.302    U0/mkr_system_i/mdm_1/U0/Use_E2.BSCAN_I/Dbg_Update_0
+    BUFGCTRL_X0Y1        BUFG (Prop_bufg_I_O)         0.085    18.387 f  U0/mkr_system_i/mdm_1/U0/Use_E2.BSCAN_I/Dbg_Update_0_BUFG_inst/O
+                         net (fo=39, routed)          1.667    20.054    U0/mkr_system_i/mdm_1/U0/MDM_Core_I1/JTAG_CONTROL_I/CLK
+    SLICE_X90Y134        FDRE                                         r  U0/mkr_system_i/mdm_1/U0/MDM_Core_I1/JTAG_CONTROL_I/Use_BSCAN.command_reg[6]/C  (IS_INVERTED)
+  -------------------------------------------------------------------    -------------------
+    SLICE_X90Y134        FDRE (Prop_fdre_C_Q)         0.437    20.491 f  U0/mkr_system_i/mdm_1/U0/MDM_Core_I1/JTAG_CONTROL_I/Use_BSCAN.command_reg[6]/Q
+                         net (fo=15, routed)          1.413    21.904    U0/mkr_system_i/mdm_1/U0/MDM_Core_I1/JTAG_CONTROL_I/Use_BSCAN.FDC_I/command[6]
+    SLICE_X88Y132        LUT3 (Prop_lut3_I2_O)        0.119    22.023 f  U0/mkr_system_i/mdm_1/U0/MDM_Core_I1/JTAG_CONTROL_I/Use_BSCAN.FDC_I/Dbg_Reg_En_0[6]_INST_0/O
+                         net (fo=8, routed)           1.090    23.113    mkr_top/mkr_system_wrapper/mkr_system/mkr_system_microblaze_0_0/<hidden>/<hidden>/<hidden>/<hidden>
+    SLICE_X88Y129        LUT5 (Prop_lut5_I3_O)        0.267    23.380 r  mkr_top/mkr_system_wrapper/mkr_system/mkr_system_microblaze_0_0/<hidden>/<hidden>/<hidden>/<hidden>
+                         net (fo=8, routed)           1.240    24.619    mkr_top/mkr_system_wrapper/mkr_system/mkr_system_microblaze_0_0/<hidden>/<hidden>/<hidden>/<hidden>
+    SLICE_X85Y116        FDRE                                         r  mkr_top/mkr_system_wrapper/mkr_system/mkr_system_microblaze_0_0/<hidden>/<hidden>/<hidden>/<hidden>
+  -------------------------------------------------------------------    -------------------
+
+                         (clock U0/mkr_system_i/mdm_1/U0/Use_E2.BSCAN_I/Use_E2.BSCANE2_I/UPDATE rise edge)
+                                                     33.333    33.333 r  
+    BSCAN_X0Y1           BSCANE2                      0.000    33.333 r  U0/mkr_system_i/mdm_1/U0/Use_E2.BSCAN_I/Use_E2.BSCANE2_I/UPDATE
+                         net (fo=1, routed)           1.396    34.729    U0/mkr_system_i/mdm_1/U0/Use_E2.BSCAN_I/Dbg_Update_0
+    BUFGCTRL_X0Y1        BUFG (Prop_bufg_I_O)         0.077    34.806 r  U0/mkr_system_i/mdm_1/U0/Use_E2.BSCAN_I/Dbg_Update_0_BUFG_inst/O
+                         net (fo=39, routed)          1.445    36.251    mkr_top/mkr_system_wrapper/mkr_system/mkr_system_microblaze_0_0/<hidden>/<hidden>/<hidden>/<hidden>
+    SLICE_X85Y116        FDRE                                         r  mkr_top/mkr_system_wrapper/mkr_system/mkr_system_microblaze_0_0/<hidden>/<hidden>/<hidden>/<hidden>
+                         clock pessimism              0.358    36.609    
+                         clock uncertainty           -0.035    36.574    
+    SLICE_X85Y116        FDRE (Setup_fdre_C_CE)      -0.168    36.406    mkr_top/mkr_system_wrapper/mkr_system/mkr_system_microblaze_0_0/<hidden>/<hidden>/<hidden>/<hidden>
+  -------------------------------------------------------------------
+                         required time                         36.406    
+                         arrival time                         -24.619    
+  -------------------------------------------------------------------
+                         slack                                 11.786    
+
+
+
+
+
+Min Delay Paths
+--------------------------------------------------------------------------------------
+Slack (MET) :             0.262ns  (arrival time - required time)
+  Source:                 U0/mkr_system_i/mdm_1/U0/MDM_Core_I1/JTAG_CONTROL_I/completion_ctrl_reg[0]/C
+                            (rising edge-triggered cell FDRE clocked by U0/mkr_system_i/mdm_1/U0/Use_E2.BSCAN_I/Use_E2.BSCANE2_I/UPDATE  {rise@0.000ns fall@16.667ns period=33.333ns})
+  Destination:            U0/mkr_system_i/mdm_1/U0/MDM_Core_I1/JTAG_CONTROL_I/completion_ctrl_reg[0]/D
+                            (rising edge-triggered cell FDRE clocked by U0/mkr_system_i/mdm_1/U0/Use_E2.BSCAN_I/Use_E2.BSCANE2_I/UPDATE  {rise@0.000ns fall@16.667ns period=33.333ns})
+  Path Group:             U0/mkr_system_i/mdm_1/U0/Use_E2.BSCAN_I/Use_E2.BSCANE2_I/UPDATE
+  Path Type:              Hold (Min at Fast Process Corner)
+  Requirement:            0.000ns  (U0/mkr_system_i/mdm_1/U0/Use_E2.BSCAN_I/Use_E2.BSCANE2_I/UPDATE rise@0.000ns - U0/mkr_system_i/mdm_1/U0/Use_E2.BSCAN_I/Use_E2.BSCANE2_I/UPDATE rise@0.000ns)
+  Data Path Delay:        0.353ns  (logic 0.186ns (52.687%)  route 0.167ns (47.313%))
+  Logic Levels:           1  (LUT3=1)
+  Clock Path Skew:        0.000ns (DCD - SCD - CPR)
+    Destination Clock Delay (DCD):    1.866ns
+    Source Clock Delay      (SCD):    1.468ns
+    Clock Pessimism Removal (CPR):    0.398ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock U0/mkr_system_i/mdm_1/U0/Use_E2.BSCAN_I/Use_E2.BSCANE2_I/UPDATE rise edge)
+                                                      0.000     0.000 r  
+    BSCAN_X0Y1           BSCANE2                      0.000     0.000 r  U0/mkr_system_i/mdm_1/U0/Use_E2.BSCAN_I/Use_E2.BSCANE2_I/UPDATE
+                         net (fo=1, routed)           0.779     0.779    U0/mkr_system_i/mdm_1/U0/Use_E2.BSCAN_I/Dbg_Update_0
+    BUFGCTRL_X0Y1        BUFG (Prop_bufg_I_O)         0.026     0.805 r  U0/mkr_system_i/mdm_1/U0/Use_E2.BSCAN_I/Dbg_Update_0_BUFG_inst/O
+                         net (fo=39, routed)          0.663     1.468    U0/mkr_system_i/mdm_1/U0/MDM_Core_I1/JTAG_CONTROL_I/CLK
+    SLICE_X89Y135        FDRE                                         r  U0/mkr_system_i/mdm_1/U0/MDM_Core_I1/JTAG_CONTROL_I/completion_ctrl_reg[0]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X89Y135        FDRE (Prop_fdre_C_Q)         0.141     1.609 r  U0/mkr_system_i/mdm_1/U0/MDM_Core_I1/JTAG_CONTROL_I/completion_ctrl_reg[0]/Q
+                         net (fo=2, routed)           0.167     1.776    U0/mkr_system_i/mdm_1/U0/MDM_Core_I1/JTAG_CONTROL_I/Use_BSCAN.FDC_I/completion_ctrl[0]
+    SLICE_X89Y135        LUT3 (Prop_lut3_I2_O)        0.045     1.821 r  U0/mkr_system_i/mdm_1/U0/MDM_Core_I1/JTAG_CONTROL_I/Use_BSCAN.FDC_I/completion_ctrl[0]_i_1/O
+                         net (fo=1, routed)           0.000     1.821    U0/mkr_system_i/mdm_1/U0/MDM_Core_I1/JTAG_CONTROL_I/Use_BSCAN.FDC_I_n_36
+    SLICE_X89Y135        FDRE                                         r  U0/mkr_system_i/mdm_1/U0/MDM_Core_I1/JTAG_CONTROL_I/completion_ctrl_reg[0]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock U0/mkr_system_i/mdm_1/U0/Use_E2.BSCAN_I/Use_E2.BSCANE2_I/UPDATE rise edge)
+                                                      0.000     0.000 r  
+    BSCAN_X0Y1           BSCANE2                      0.000     0.000 r  U0/mkr_system_i/mdm_1/U0/Use_E2.BSCAN_I/Use_E2.BSCANE2_I/UPDATE
+                         net (fo=1, routed)           0.901     0.901    U0/mkr_system_i/mdm_1/U0/Use_E2.BSCAN_I/Dbg_Update_0
+    BUFGCTRL_X0Y1        BUFG (Prop_bufg_I_O)         0.029     0.930 r  U0/mkr_system_i/mdm_1/U0/Use_E2.BSCAN_I/Dbg_Update_0_BUFG_inst/O
+                         net (fo=39, routed)          0.936     1.866    U0/mkr_system_i/mdm_1/U0/MDM_Core_I1/JTAG_CONTROL_I/CLK
+    SLICE_X89Y135        FDRE                                         r  U0/mkr_system_i/mdm_1/U0/MDM_Core_I1/JTAG_CONTROL_I/completion_ctrl_reg[0]/C
+                         clock pessimism             -0.398     1.468    
+    SLICE_X89Y135        FDRE (Hold_fdre_C_D)         0.091     1.559    U0/mkr_system_i/mdm_1/U0/MDM_Core_I1/JTAG_CONTROL_I/completion_ctrl_reg[0]
+  -------------------------------------------------------------------
+                         required time                         -1.559    
+                         arrival time                           1.821    
+  -------------------------------------------------------------------
+                         slack                                  0.262    
+
+
+
+
+
+Pulse Width Checks
+--------------------------------------------------------------------------------------
+Clock Name:         U0/mkr_system_i/mdm_1/U0/Use_E2.BSCAN_I/Use_E2.BSCANE2_I/UPDATE
+Waveform(ns):       { 0.000 16.667 }
+Period(ns):         33.333
+Sources:            { U0/mkr_system_i/mdm_1/U0/Use_E2.BSCAN_I/Use_E2.BSCANE2_I/UPDATE }
+
+Check Type        Corner  Lib Pin  Reference Pin  Required(ns)  Actual(ns)  Slack(ns)  Location       Pin
+Min Period        n/a     BUFG/I   n/a            1.592         33.333      31.741     BUFGCTRL_X0Y1  U0/mkr_system_i/mdm_1/U0/Use_E2.BSCAN_I/Dbg_Update_0_BUFG_inst/I
+Low Pulse Width   Slow    FDCE/C   n/a            0.500         16.667      16.167     SLICE_X91Y136  U0/mkr_system_i/mdm_1/U0/MDM_Core_I1/Use_BSCAN.PORT_Selector_1_reg[0]/C
+High Pulse Width  Slow    FDCE/C   n/a            0.500         16.666      16.166     SLICE_X91Y136  U0/mkr_system_i/mdm_1/U0/MDM_Core_I1/Use_BSCAN.PORT_Selector_1_reg[0]/C
+
+
+

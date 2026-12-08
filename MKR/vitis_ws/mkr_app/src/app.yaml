@@ -1,0 +1,4 @@
+domain_path: /home/nikita71/Desktop/Fpga/MKR/vitis_ws/mkr_platform/export/mkr_platform/sw/standalone_microblaze_0
+app_src_dir: /opt/Xilinx/2025.2/Vitis/data/embeddedsw/lib/sw_apps/empty_application
+template: empty_application
+lang: c

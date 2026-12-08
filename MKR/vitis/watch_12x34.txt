@@ -1,0 +1,4 @@
+  0.01 s  LEDS= 12 (0x0C)  HEX=[ 408]
+  0.91 s  LEDS= 34 (0x22)  HEX=[ 408]
+  1.92 s  LEDS= 12 (0x0C)  HEX=[ 408]
+  2.89 s  LEDS= 34 (0x22)  HEX=[ 408]
